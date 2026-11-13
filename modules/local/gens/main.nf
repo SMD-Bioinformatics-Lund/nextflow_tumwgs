@@ -16,10 +16,10 @@ process GENS_VIZ {
         task.ext.when == null || task.ext.when
     
     script:
-        process_group = group
+        process_group = group.contains("-wgs") ? group + "p": group + "-wgs" + "p"
         tumor_idx = 0
         if( meta.id.size() < 2 ) {
-            process_group = group + '_TumorOnly'
+            process_group = group.contains("-wgs") ? group : group + "-wgs"
             tumor_idx = meta.type.findIndexOf{ it == 'tumor' || it == 'T' }
         }
         def args    = task.ext.args   ?: ''
@@ -36,10 +36,10 @@ process GENS_VIZ {
 		"""
 
     stub:
-        process_group = group
+        process_group = group.contains("-wgs") ? group + "p": group + "-wgs" + "p"
         tumor_idx = 0
         if( meta.id.size() < 2 ) {
-            process_group = group + '_singel'
+            process_group = group.contains("-wgs") ? group : group + "-wgs"
             tumor_idx = meta.type.findIndexOf{ it == 'tumor' || it == 'T' }
         }
         def args    = task.ext.args   ?: ''
@@ -49,6 +49,8 @@ process GENS_VIZ {
         touch ${meta.id}.baf.bed.gz
         touch ${meta.id}.baf.bed.gz.tbi
         touch ${meta.id}.gens
+
+        echo "gens load sample --sample-id ${meta.id} --case-id ${process_group} --genome-build 38 --baf ${params.gens_accessdir}/${meta.id}.baf.bed.gz --coverage ${params.gens_accessdir}/${meta.id}.cov.bed.gz" > ${meta.id}.gens
         
         cat <<-END_VERSIONS > versions.yml
         "${task.process}":
@@ -71,7 +73,7 @@ process GENS_VIZ_V4 {
         task.ext.when == null || task.ext.when
     
     script:
-        process_group = group
+        process_group = group.contains("-wgs") ? group + "p": group + "-wgs" + "p"
         tumor_idx = 0
         if( meta.id.size() < 2 ) {
             process_group = group + '_TumorOnly'
@@ -84,7 +86,7 @@ process GENS_VIZ_V4 {
         """
 
     stub:
-        process_group = group
+        process_group = group.contains("-wgs") ? group + "p": group + "-wgs" + "p"
         tumor_idx = 0
         if( meta.id.size() < 2 ) {
             process_group = group + '_TumorOnly'

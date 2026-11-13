@@ -13,7 +13,7 @@ process COYOTE {
 
     script:
 
-        group_id = group.contains("-wgs") ? group : group + "-wgs"
+        group_id = group.contains("-wgs") ? group + "p": group + "-wgs" + "p"
         tumor_idx = meta.type.findIndexOf{ it == 'tumor' || it == 'T' }
         normal_idx = meta.type.findIndexOf{ it == 'normal' || it == 'N' }
         if( meta.id.size() < 2 ) {
@@ -48,7 +48,7 @@ process COYOTE {
 
     stub:
 
-        group_id = group.contains("-wgs") ? group : group + "-wgs"
+        group_id = group.contains("-wgs") ? group + "p": group + "-wgs" + "p"
         tumor_idx = meta.type.findIndexOf{ it == 'tumor' || it == 'T' }
         normal_idx = meta.type.findIndexOf{ it == 'normal' || it == 'N' }
         if( meta.id.size() < 2 ) {
