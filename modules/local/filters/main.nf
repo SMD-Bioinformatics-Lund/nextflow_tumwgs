@@ -704,36 +704,36 @@ process BIOMARKERS_TO_JSON {
 
     script:
         def prefix = task.ext.prefix ?: "${group}"
-        msis_idx = markers.findIndexOf{ it =~ 'msi_single' }
-        msip_idx = markers.findIndexOf{ it =~ 'msi_paired' }
-        hrd_idx = markers.findIndexOf{ it =~ 'HRD' }
-        // find biomarkers //
-        msis = msis_idx >= 0 ? markers[msis_idx].collect {'--msi_s ' + it} : null
-        msip = msip_idx >= 0 ? markers[msip_idx].collect {'--msi_p ' + it} : null
-        hrd = hrd_idx >= 0 ? markers[hrd_idx].collect {'--hrd ' + it} : null
-        tmp = (msis ?: []) + (msip ?: []) + (hrd ?: [])
-        command = tmp.join(' ')
+        // find biomarkers by file name. A single staged file is a Path, not a list, so flatten first //
+        def files = [markers].flatten()
+        def option = { pattern, flag -> def f = files.find { it.name =~ pattern }; f ? "${flag} ${f}" : null }
+        command = [
+            option('tmb.json',   '--tmb'),
+            option('msi_single', '--msi_s'),
+            option('msi_paired', '--msi_p'),
+            option('HRD',        '--hrd')
+        ].findAll().join(' ')
 
         """
         aggregate_biomarkers.py $command --out ${prefix}.bio.json --id $group
 
         cat <<-END_VERSIONS > versions.yml
         "${task.process}":
-            python: \$(python --version 2>&1| sed -e 's/Python //g')
+            python: \$(python3 --version 2>&1| sed -e 's/Python //g')
         END_VERSIONS
         """
 
     stub:
         def prefix = task.ext.prefix ?: "${group}"
-        msis_idx = markers.findIndexOf{ it =~ 'msi_single' }
-        msip_idx = markers.findIndexOf{ it =~ 'msi_paired' }
-        hrd_idx = markers.findIndexOf{ it =~ 'HRD' }
-        // find biomarkers //
-        msis = msis_idx >= 0 ? markers[msis_idx].collect {'--msi_s ' + it} : null
-        msip = msip_idx >= 0 ? markers[msip_idx].collect {'--msi_p ' + it} : null
-        hrd = hrd_idx >= 0 ? markers[hrd_idx].collect {'--hrd ' + it} : null
-        tmp = (msis ?: []) + (msip ?: []) + (hrd ?: [])
-        command = tmp.join(' ')
+        // find biomarkers by file name. A single staged file is a Path, not a list, so flatten first //
+        def files = [markers].flatten()
+        def option = { pattern, flag -> def f = files.find { it.name =~ pattern }; f ? "${flag} ${f}" : null }
+        command = [
+            option('tmb.json',   '--tmb'),
+            option('msi_single', '--msi_s'),
+            option('msi_paired', '--msi_p'),
+            option('HRD',        '--hrd')
+        ].findAll().join(' ')
 
         """
         echo $command
@@ -741,7 +741,7 @@ process BIOMARKERS_TO_JSON {
 
         cat <<-END_VERSIONS > versions.yml
         "${task.process}":
-            python: \$(python --version 2>&1| sed -e 's/Python //g')
+            python: \$(python3 --version 2>&1| sed -e 's/Python //g')
         END_VERSIONS
         """
 }
