@@ -197,6 +197,8 @@ process TNSCOPE_FILTER {
 
     output:
         tuple val(group), val("tnscope"), file("*_tnscope.vcf.gz"), emit: tnscope_filtered_vcf
+        // genome-wide PASS calls (before the regions_bed restriction), used for TMB and LOH
+        tuple val(group), val(meta), file("*.norm.uniq.pass.vcf.gz"), file("*.norm.uniq.pass.vcf.gz.tbi"), emit: tnscope_genome_vcf
         path "versions.yml",                                        emit: versions
 
     when:
@@ -229,6 +231,8 @@ process TNSCOPE_FILTER {
         """
         touch arguments.txt
         echo $args $args2 $args3 $args4 > arguments.txt
+        touch ${prefix}.norm.uniq.pass.vcf.gz
+        touch ${prefix}.norm.uniq.pass.vcf.gz.tbi
         touch ${prefix}_tnscope.vcf.gz
         touch ${prefix}_tnscope.vcf.gz.tbi
 

@@ -79,6 +79,7 @@ workflow SNV_CALLING {
         dnascope_vcf        =   DNASCOPE.out.dnascope_vcf                               // channel : [ val(group), val(meta), file(vcf), file(vcf.gz) ]
         germline_combined_vcf = GVCF_COMBINE.out.combined_vcf                           // channel : [ val(group), val(meta), file(vcf.gz), file(vcf.gz.tbi) ]
         tnscope_vcf         =   TNSCOPE_FILTER.out.tnscope_filtered_vcf                 // channel : [ val(group), val(meta), file(vcf), file(vcf.gz) ]
+        tnscope_genome_vcf  =   TNSCOPE_FILTER.out.tnscope_genome_vcf                   // channel : [ val(group), val(meta), file(norm.uniq.pass.vcf.gz), file(tbi) ] genome-wide PASS, used for TMB
         versions            =   ch_versions                                             // channel: [ file(versions) ]
 
 }
