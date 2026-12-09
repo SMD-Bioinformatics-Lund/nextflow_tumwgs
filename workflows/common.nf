@@ -99,7 +99,7 @@ workflow SWGP_COMMON {
     ch_versions = ch_versions.mix(ch_vcf.versions)
 
 
-    // TMB from TNscope's genome-wide calls (solid and test profiles; paired cases only) //
+    // TMB from TNscope's genome-wide calls (all profiles; paired cases only) //
     if( params.tmb ) {
         BIOMARKERS (
             ch_vcf.tnscope_genome_vcf,

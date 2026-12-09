@@ -1,7 +1,7 @@
 #!/usr/bin/env nextflow
 
 // Biomarkers per case. TMB only for now; MSI and HRD will add their files to the BIOMARKERS_TO_JSON input.
-// Called from workflows/common.nf only when params.tmb is true (solid and test profiles).
+// Called from workflows/common.nf when params.tmb is true (default, all profiles).
 
 include { MOSDEPTH_CALLABLE        } from '../../modules/local/biomarkers/main'
 include { CALLABLE_REGIONS         } from '../../modules/local/biomarkers/main'
